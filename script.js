@@ -193,11 +193,12 @@ $("#pgrid").insertAdjacentHTML("beforeend",
     <video controls preload="metadata" playsinline><source src="${f}.mp4" type="video/mp4"></video>
     <div class="pbody"><span class="tag">AI Promo Video</span><h3>${t}</h3></div>
   </article>`).join("") +
-  DESIGNS.map(([img, t]) => `
+   DESIGNS.map(([img, t]) => `
   <article class="pcard" data-cat="design">
-    <img class="thumb zoom" src="${img}.jpg" data-b="${img}" onerror="nx(this)" alt="${t}" loading="lazy">
+    <img class="thumb zoom" src="${img}" alt="${t}" style="${img === 'img2.jpg' ? 'transform: rotate(-90deg); object-fit: contain;' : ''}">
     <div class="pbody"><span class="tag">Canva Design</span><h3>${t}</h3></div>
   </article>`).join(""));
+
 
 /* ---------- Filter tabs ---------- */
 $$(".tab").forEach(tab => tab.addEventListener("click", () => {
