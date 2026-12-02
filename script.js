@@ -2,7 +2,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* ---------- Image extension fallback (tries jpg, png, jpeg, webp) ---------- */
-const EXTS = ["jpg", "png", "jpeg", "webp", "JPG", "PNG"];
+const EXTS = ["webp", "jpg", "png", "jpeg", "JPG", "PNG"];
+
 function nx(el) {
   const i = (+el.dataset.i || 0) + 1;
   if (i < EXTS.length) { el.dataset.i = i; el.src = el.dataset.b + "." + EXTS[i]; }
