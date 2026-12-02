@@ -171,10 +171,11 @@ const VIDEOS = [
   ["TechZone Smart Bottle Launch Ad", "techpromo"]
 ];
 const DESIGNS = [
-  ["img1", "UrbanWear Winter Coat Ad"], ["img2", "UrbanWear Casual T-Shirt Promo"], ["img3", "UrbanWear Flat 55% Off Sale"],
-  ["img4", "FoodCafe Gourmet Burger Poster"], ["img5", "FoodCafe Hot Pizza Deal Creative"], ["img6", "FoodCafe Crispy Snacks & Combo Ad"],
-  ["img7", "TechZone Wireless Headphones Ad"], ["img8", "TechZone Smart Watch Feature Banner"], ["img9", "TechZone Smart Temperature Bottle Ad"]
+  ["img1.webp", "UrbanWear Winter Coat Ad"], ["img2.jpg", "UrbanWear Casual T-Shirt Promo"], ["img3.jpg", "UrbanWear Flat 55% Off Sale"],
+  ["img4.webp", "FoodCafe Gourmet Burger Poster"], ["img5.jpg", "FoodCafe Hot Pizza Deal Creative"], ["img6.jpg", "FoodCafe Crispy Snacks & Combo Ad"],
+  ["img7.jpg", "TechZone Wireless Headphones Ad"], ["img8.jpg", "TechZone Smart Watch Feature Banner"], ["img9.jpg", "TechZone Smart Temperature Bottle Ad"]
 ];
+
 
 /* ---------- Build portfolio cards ---------- */
 $("#pgrid").insertAdjacentHTML("beforeend",
