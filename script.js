@@ -160,10 +160,9 @@ const tr = s => (lang === "ur" && UR[norm(s)]) || s;
 $('.lang [data-l="ur"]').textContent = "اردو";
 
 /* ---------- Portfolio data ---------- */
-/* [title, description, live link] — shown as a browser-window card with the site name */
 const WEB = [
-  ["FoodCafe", "Restaurant website with menu highlights and easy ordering.", "https://ahmaddveloper-glitch.github.io/foodcafe/"],
-  ["NexaFind", "Responsive website built with HTML, CSS and JavaScript.", "https://ahmaddveloper-glitch.github.io/NexaFind/"]
+  ["FoodCafe", "Restaurant website with menu highlights and easy ordering.", "https://github.io"],
+  ["NexaFind", "Responsive website built with HTML, CSS and JavaScript.", "https://github.io"]
 ];
 const VIDEOS = [
   ["UrbanWear Men's Collection Promo", "clothpromo"],
@@ -171,11 +170,16 @@ const VIDEOS = [
   ["TechZone Smart Bottle Launch Ad", "techpromo"]
 ];
 const DESIGNS = [
-  ["img1.webp", "UrbanWear Winter Coat Ad"], ["img2.jpg", "UrbanWear Casual T-Shirt Promo"], ["img3.jpg", "UrbanWear Flat 55% Off Sale"],
-  ["img4.webp", "FoodCafe Gourmet Burger Poster"], ["img5.jpg", "FoodCafe Hot Pizza Deal Creative"], ["img6.jpg", "FoodCafe Crispy Snacks & Combo Ad"],
-  ["img7.jpg", "TechZone Wireless Headphones Ad"], ["img8.jpg", "TechZone Smart Watch Feature Banner"], ["img9.jpg", "TechZone Smart Temperature Bottle Ad"]
+  ["img1.webp", "UrbanWear Winter Coat Ad"],
+  ["img2.jpg", "UrbanWear Casual T-Shirt Promo"],
+  ["img3.jpg", "UrbanWear Flat 55% Off Sale"],
+  ["img4.webp", "FoodCafe Gourmet Burger Poster"],
+  ["img5.jpg", "FoodCafe Hot Pizza Deal Creative"],
+  ["img6.jpg", "FoodCafe Crispy Snacks & Combo Ad"],
+  ["img7.jpg", "TechZone Wireless Headphones Ad"],
+  ["img8.jpg", "TechZone Smart Watch Feature Banner"],
+  ["img9.jpg", "TechZone Smart Temperature Bottle Ad"]
 ];
-
 
 /* ---------- Build portfolio cards ---------- */
 $("#pgrid").insertAdjacentHTML("beforeend",
@@ -193,12 +197,11 @@ $("#pgrid").insertAdjacentHTML("beforeend",
     <video controls preload="metadata" playsinline><source src="${f}.mp4" type="video/mp4"></video>
     <div class="pbody"><span class="tag">AI Promo Video</span><h3>${t}</h3></div>
   </article>`).join("") +
-   DESIGNS.map(([img, t]) => `
+  DESIGNS.map(([img, t]) => `
   <article class="pcard" data-cat="design">
     <img class="thumb zoom" src="${img}" alt="${t}" style="${img === 'img2.jpg' ? 'transform: rotate(-90deg); object-fit: contain;' : ''}">
     <div class="pbody"><span class="tag">Canva Design</span><h3>${t}</h3></div>
   </article>`).join(""));
-
 
 /* ---------- Filter tabs ---------- */
 $$(".tab").forEach(tab => tab.addEventListener("click", () => {
@@ -280,7 +283,7 @@ function loadUrduFont() {
   const l = document.createElement("link");
   l.id = "urfont";
   l.rel = "stylesheet";
-  l.href = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap";
+  l.href = "https://googleapis.com";
   document.head.appendChild(l);
 }
 function applyLang() {
@@ -299,7 +302,7 @@ function applyLang() {
       o = n.nodeValue;
       if (!norm(o)) return;
       orig.set(n, o);
-      if (n.parentElement.tagName === "OPTION") n.parentElement.value = norm(o); /* email subject stays English */
+      if (n.parentElement.tagName === "OPTION") n.parentElement.value = norm(o);
     }
     const t = lang === "ur" && UR[norm(o)];
     n.nodeValue = t ? o.match(/^\s*/)[0] + t + o.match(/\s*$/)[0] : o;
