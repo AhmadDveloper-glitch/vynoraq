@@ -1,18 +1,21 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* ---------- Image extension fallback (tries jpg, png, jpeg, webp) ---------- */
-const EXTS = ["webp", "jpg", "png", "jpeg", "JPG", "PNG"];
-
-function nx(el) {
-  const i = (+el.dataset.i || 0) + 1;
-  if (i < EXTS.length) { el.dataset.i = i; el.src = el.dataset.b + "." + EXTS[i]; }
-  else { el.onerror = null; }
-}
-
 /* ---------- Urdu translations (Urdu script) ---------- */
 const UR = {
   "Services": "خدمات",
+  "Tools & Platforms": "ٹولز اور پلیٹ فارمز",
+  "Tools and platforms I work with": "وہ ٹولز اور پلیٹ فارمز جن پر میں کام کرتا ہوں",
+  "The advertising platforms, social media apps and creative tools I use to plan, design and publish campaigns.": "ایڈورٹائزنگ پلیٹ فارمز، سوشل میڈیا ایپس اور تخلیقی ٹولز جو میں مہمات کی منصوبہ بندی، ڈیزائن اور پبلشنگ کے لیے استعمال کرتا ہوں۔",
+  "Facebook": "فیس بک",
+  "Instagram": "انسٹاگرام",
+  "TikTok": "ٹک ٹاک",
+  "Google Ads": "گوگل ایڈز",
+  "Canva": "کینوا",
+  "Google Flow": "گوگل فلو",
+  "Leonardo AI": "لیونارڈو اے آئی",
+  "Skills": "مہارتیں",
+  "Experience": "تجربہ",
   "Portfolio": "پورٹ فولیو",
   "About": "ہمارے بارے میں",
   "Process": "ہمارا طریقۂ کار",
@@ -22,74 +25,87 @@ const UR = {
 
   "Innovation & Technology • Digital Growth Studio": "انوویشن اور ٹیکنالوجی • ڈیجیٹل گروتھ اسٹوڈیو",
   "We build": "ہم بناتے ہیں",
-  "Profitable Paid Ads": "منافع بخش پیڈ ایڈز",
-  "E-Commerce Websites": "ای کامرس ویب سائٹس",
+  "Targeted Paid Ads": "ٹارگیٹڈ پیڈ ایڈز",
+  "Lead Generation Campaigns": "لیڈ جنریشن مہمات",
   "AI Promo Videos": "اے آئی پروموشنل ویڈیوز",
-  "Canva Brand Designs": "کینوا برانڈ ڈیزائنز",
-  "Vynoraq is an innovation and technology studio founded by Ahmad Tariq in Sahiwal, Punjab. We build your store, craft your creatives and launch ads that bring customers to your business.":
-    "Vynoraq ایک انوویشن اور ٹیکنالوجی اسٹوڈیو ہے جس کی بنیاد احمد طارق نے ساہیوال، پنجاب میں رکھی۔ ہم آپ کا اسٹور بناتے ہیں، کریٹیوز تیار کرتے ہیں اور ایسے اشتہارات چلاتے ہیں جو آپ کے کاروبار کے لیے گاہک لاتے ہیں۔",
+  "Canva Ad Designs": "کینوا ایڈ ڈیزائنز",
+  "Vynoraq is an innovation and technology studio founded by Ahmad Tariq in Punjab. We run your ads, craft your creatives and make promo videos that bring customers to your business.":
+    "Vynoraq ایک انوویشن اور ٹیکنالوجی اسٹوڈیو ہے جس کی بنیاد احمد طارق نے پنجاب میں رکھی۔ ہم آپ کے اشتہارات چلاتے ہیں، کریٹیوز تیار کرتے ہیں اور ایسی پروموشنل ویڈیوز بناتے ہیں جو آپ کے کاروبار کے لیے گاہک لاتی ہیں۔",
   "Explore Verified Results": "تصدیق شدہ نتائج دیکھیں",
   "Chat on WhatsApp": "واٹس ایپ پر بات کریں",
   "Verified Meta Ad Reach": "میٹا ایڈز کی تصدیق شدہ رسائی",
   "Targeted Ad Impressions": "ٹارگیٹڈ ایڈز کے امپریشنز",
-  "Web, Ads, Video & Design Projects": "ویب، ایڈز، ویڈیو اور ڈیزائن پروجیکٹس",
-  "Client Satisfaction Focus": "کلائنٹ کے اطمینان پر توجہ",
+  "Advertising Platforms": "ایڈورٹائزنگ پلیٹ فارمز",
+  "Services Offered": "پیش کی جانے والی خدمات",
 
-  "Everything your brand needs to grow online": "آپ کے برانڈ کو آن لائن بڑھانے کے لیے سب کچھ",
-  "Websites, ads and creatives from one team, so every piece works together.": "ویب سائٹس، اشتہارات اور کریٹیوز ایک ہی ٹیم سے، تاکہ ہر چیز مل کر کام کرے۔",
-  "E-Commerce & Front-End Web Development": "ای کامرس اور فرنٹ اینڈ ویب ڈویلپمنٹ",
-  "Fast, responsive stores and business websites built with HTML5, CSS3 and JavaScript.": "HTML5، CSS3 اور JavaScript سے بنے تیز اور ریسپانسو اسٹورز اور بزنس ویب سائٹس۔",
-  "Meta & Google Paid Ads": "میٹا اور گوگل پیڈ ایڈز",
-  "Targeted campaigns on Facebook, Instagram and Google Search that reach buyers.": "فیس بک، انسٹاگرام اور گوگل سرچ پر ٹارگیٹڈ مہمات جو خریداروں تک پہنچتی ہیں۔",
-  "AI Promotional Videos": "اے آئی پروموشنل ویڈیوز",
+  "Everything your brand needs to grow with ads": "آپ کے برانڈ کو اشتہارات سے بڑھانے کے لیے سب کچھ",
+  "Ads, creatives and promo videos from one team, so every piece works together.": "اشتہارات، کریٹیوز اور پروموشنل ویڈیوز ایک ہی ٹیم سے، تاکہ ہر چیز مل کر کام کرے۔",
+  "Meta Ads Management": "میٹا ایڈز مینجمنٹ",
+  "Setup, targeting and management of Facebook and Instagram ad campaigns.": "فیس بک اور انسٹاگرام کی ایڈ مہمات کا سیٹ اپ، ٹارگیٹنگ اور مینجمنٹ۔",
+  "Google Ads Management": "گوگل ایڈز مینجمنٹ",
+  "Search and Display campaigns that reach people looking for your service.": "سرچ اور ڈسپلے مہمات جو آپ کی سروس تلاش کرنے والوں تک پہنچتی ہیں۔",
+  "TikTok Ads Management": "ٹک ٹاک ایڈز مینجمنٹ",
+  "Short-form video ad campaigns made for the TikTok feed.": "ٹک ٹاک فیڈ کے لیے بنی مختصر ویڈیو ایڈ مہمات۔",
+  "Campaigns built to bring you enquiries and leads from the right audience.": "ایسی مہمات جو درست آڈینس سے آپ کے لیے انکوائریاں اور لیڈز لاتی ہیں۔",
+  "Social Media Advertisement Design": "سوشل میڈیا ایڈورٹائزمنٹ ڈیزائن",
+  "Canva ad creatives and posters that keep your brand consistent everywhere.": "کینوا ایڈ کریٹیوز اور پوسٹرز جو آپ کے برانڈ کو ہر جگہ یکساں رکھتے ہیں۔",
+  "AI Promotional Video Creation": "اے آئی پروموشنل ویڈیو تخلیق",
   "Commercials and reels that show your product clearly and hold attention.": "کمرشلز اور ریلز جو آپ کی پروڈکٹ واضح دکھاتے ہیں اور توجہ برقرار رکھتے ہیں۔",
-  "Canva Brand & Ad Design": "کینوا برانڈ اور ایڈ ڈیزائن",
-  "Social media kits and posters that keep your brand consistent everywhere.": "سوشل میڈیا کٹس اور پوسٹرز جو آپ کے برانڈ کو ہر جگہ یکساں رکھتے ہیں۔",
 
-  "Verified results and recent work": "تصدیق شدہ نتائج اور حالیہ کام",
-  "Click any image to view it full screen.": "کسی بھی تصویر پر کلک کر کے اسے فل اسکرین میں دیکھیں۔",
-  "All Projects": "تمام پروجیکٹس",
-  "Paid Ads Proof": "پیڈ ایڈز کا ثبوت",
-  "E-Commerce & Web": "ای کامرس اور ویب",
-  "Canva Designs": "کینوا ڈیزائنز",
+  "My Skills: Meta, Google & TikTok Ads": "میری مہارتیں: میٹا، گوگل اور ٹک ٹاک ایڈز",
+  "The platforms I can run your advertising on.": "وہ پلیٹ فارمز جن پر میں آپ کی ایڈورٹائزنگ چلا سکتا ہوں۔",
+  "Facebook & Instagram Advertising": "فیس بک اور انسٹاگرام ایڈورٹائزنگ",
+  "Lead generation and awareness campaigns on Facebook and Instagram, from audience targeting to ad creatives and campaign setup.": "فیس بک اور انسٹاگرام پر لیڈ جنریشن اور آگاہی مہمات، آڈینس ٹارگیٹنگ سے ایڈ کریٹیوز اور مہم کے سیٹ اپ تک۔",
+  "✔ Skill + Practical Experience": "✔ مہارت + عملی تجربہ",
+  "See campaign experience →": "مہم کا تجربہ دیکھیں ←",
+  "Search & Display Advertising": "سرچ اور ڈسپلے ایڈورٹائزنگ",
+  "Search campaigns for people already looking for your service, and Display ads that keep your brand visible across websites.": "ان لوگوں کے لیے سرچ مہمات جو پہلے سے آپ کی سروس تلاش کر رہے ہیں، اور ڈسپلے ایڈز جو ویب سائٹس پر آپ کا برانڈ نمایاں رکھتے ہیں۔",
+  "Platform Skill": "پلیٹ فارم مہارت",
+  "Short-Form Video Advertising": "مختصر ویڈیو ایڈورٹائزنگ",
+  "Short, attention-holding video ads built for the TikTok feed, using AI video and creative design.": "ٹک ٹاک فیڈ کے لیے مختصر، توجہ برقرار رکھنے والے ویڈیو ایڈز، اے آئی ویڈیو اور تخلیقی ڈیزائن کے ساتھ۔",
+
+  "Campaign Experience": "مہم کا تجربہ",
+  "My Practical Experience": "میرا عملی تجربہ",
+  "A real Meta Ads Lead Generation campaign and a walkthrough of how I set up and publish ads. Click any image to view it full screen.": "میٹا ایڈز کی ایک حقیقی لیڈ جنریشن مہم اور ایڈز سیٹ اپ اور پبلش کرنے کا مکمل طریقہ۔ کسی بھی تصویر پر کلک کر کے فل اسکرین میں دیکھیں۔",
   "✔ Verified Results": "✔ تصدیق شدہ نتائج",
-  "Real Estate & Local Services Meta Campaign": "ریئل اسٹیٹ اور لوکل سروسز کے لیے میٹا مہم",
+  "Meta Ads Lead Generation Campaign": "میٹا ایڈز لیڈ جنریشن مہم",
   "Reach": "رسائی",
   "Impressions": "امپریشنز",
   "Total Spend": "کل خرچ",
+  "Objective": "مقصد",
+  "Lead Generation": "لیڈ جنریشن",
+  "Budget": "بجٹ",
   "Ads Manager Proof": "ایڈز مینیجر کا ثبوت",
   "Feed & Reel Preview": "فیڈ اور ریل کا پریویو",
-  "Search Network": "سرچ نیٹ ورک",
-  "● Pending: Live Campaign Launching Soon": "● زیرِ التواء: لائیو مہم جلد شروع ہوگی",
-  "High-Intent Google Search Campaign": "ہائی انٹینٹ گوگل سرچ مہم",
-  "Search ads built to reach people who are already looking for the service. Results will be added once the campaign has real data.":
-    "ایسے سرچ ایڈز جو ان لوگوں تک پہنچتے ہیں جو پہلے سے اس سروس کو تلاش کر رہے ہیں۔ مہم کا اصل ڈیٹا آنے پر نتائج یہاں شامل کیے جائیں گے۔",
-  "Budget": "بجٹ",
-  "Network": "نیٹ ورک",
-  "Search": "سرچ",
-  "Match type": "میچ کی قسم",
-  "Phrase": "فریز",
-  "View Live Website": "لائیو ویب سائٹ دیکھیں",
+  "Campaign Demonstration": "مہم کا عملی مظاہرہ",
+  "Ad Setup to Publish Walkthrough": "ایڈ سیٹ اپ سے پبلش تک کا طریقہ",
+  "A video walkthrough of the complete ad setup and publishing process.": "ایڈ سیٹ اپ اور پبلش کرنے کے مکمل عمل کی ویڈیو۔",
+  "Google Ads and TikTok Ads are shown as platform skills. Campaign results will be added only when real campaign data is available.": "گوگل ایڈز اور ٹک ٹاک ایڈز پلیٹ فارم مہارتوں کے طور پر دکھائے گئے ہیں۔ مہم کے نتائج صرف اصل ڈیٹا دستیاب ہونے پر شامل کیے جائیں گے۔",
+
+  "My Creative Work": "میرا تخلیقی کام",
+  "Canva ad designs and AI promotional videos. Click any image to view it full screen.": "کینوا ایڈ ڈیزائنز اور اے آئی پروموشنل ویڈیوز۔ کسی بھی تصویر پر کلک کر کے فل اسکرین میں دیکھیں۔",
+  "All Creative Work": "تمام تخلیقی کام",
+  "Canva Designs": "کینوا ڈیزائنز",
   "AI Promo Video": "اے آئی پروموشنل ویڈیو",
   "Canva Design": "کینوا ڈیزائن",
-  "Restaurant website with menu highlights and easy ordering.": "ریسٹورنٹ ویب سائٹ جس میں مینو کی جھلکیاں اور آسان آرڈرنگ ہے۔",
-  "Responsive website built with HTML, CSS and JavaScript.": "HTML، CSS اور JavaScript سے بنی ریسپانسو ویب سائٹ۔",
 
   "Meet the founder": "بانی سے ملیں",
   "Who you will be working with.": "آپ کس کے ساتھ کام کریں گے۔",
   "Founder of Vynoraq": "Vynoraq کے بانی",
-  "Hi, I’m Ahmad Tariq, founder of Vynoraq, a digital growth studio based in Sahiwal, Punjab. I help businesses get more customers through paid ads, AI-powered creatives and clean, fast websites.":
-    "السلام علیکم! میں احمد طارق ہوں، Vynoraq کا بانی، جو ساہیوال، پنجاب میں قائم ایک ڈیجیٹل گروتھ اسٹوڈیو ہے۔ میں پیڈ ایڈز، اے آئی کریٹیوز اور صاف، تیز ویب سائٹس کے ذریعے کاروباروں کو زیادہ گاہک دلانے میں مدد کرتا ہوں۔",
-  "Instead of hiring separate people for your website, your content and your ads, you work with one person who understands how all three connect. You talk to me directly, and every project starts with clear terms.":
-    "ویب سائٹ، کانٹینٹ اور اشتہارات کے لیے الگ الگ لوگ رکھنے کے بجائے آپ ایک ایسے شخص کے ساتھ کام کرتے ہیں جو سمجھتا ہے کہ یہ تینوں کیسے جڑے ہیں۔ آپ مجھ سے براہِ راست بات کرتے ہیں، اور ہر پروجیکٹ واضح شرائط کے ساتھ شروع ہوتا ہے۔",
+  "Hi, I’m Ahmad Tariq, founder of Vynoraq, a digital growth studio based in Sahiwal, Punjab. I help businesses get more customers through paid ads, AI-powered promo videos and clean ad creatives.":
+    "السلام علیکم! میں احمد طارق ہوں، Vynoraq کا بانی، جو ساہیوال، پنجاب میں قائم ایک ڈیجیٹل گروتھ اسٹوڈیو ہے۔ میں پیڈ ایڈز، اے آئی پروموشنل ویڈیوز اور صاف ایڈ کریٹیوز کے ذریعے کاروباروں کو زیادہ گاہک دلانے میں مدد کرتا ہوں۔",
+  "Instead of hiring separate people for your ads, your creatives and your videos, you work with one person who understands how all three connect. You talk to me directly, and every project starts with clear terms.":
+    "اشتہارات، کریٹیوز اور ویڈیوز کے لیے الگ الگ لوگ رکھنے کے بجائے آپ ایک ایسے شخص کے ساتھ کام کرتے ہیں جو سمجھتا ہے کہ یہ تینوں کیسے جڑے ہیں۔ آپ مجھ سے براہِ راست بات کرتے ہیں، اور ہر پروجیکٹ واضح شرائط کے ساتھ شروع ہوتا ہے۔",
   "Direct communication with the founder": "بانی سے براہِ راست رابطہ",
-  "One person for web, ads and creatives": "ویب، ایڈز اور کریٹیوز کے لیے ایک ہی شخص",
+  "One person for ads, creatives and videos": "ایڈز، کریٹیوز اور ویڈیوز کے لیے ایک ہی شخص",
   "Clear terms before work starts": "کام شروع ہونے سے پہلے واضح شرائط",
+  "TikTok Ads": "ٹک ٹاک ایڈز",
+  "AI Video": "اے آئی ویڈیو",
 
   "How we work": "ہم کیسے کام کرتے ہیں",
   "Three clear steps from idea to customers.": "آئیڈیا سے گاہکوں تک تین واضح مراحل۔",
-  "Build Your Store & Website": "اپنا اسٹور اور ویب سائٹ بنائیں",
-  "A fast, mobile-friendly website that is ready to take orders and enquiries.": "ایک تیز، موبائل فرینڈلی ویب سائٹ جو آرڈرز اور انکوائریاں لینے کے لیے تیار ہو۔",
+  "Plan Your Campaign": "اپنی مہم کی منصوبہ بندی کریں",
+  "We agree on your goal, audience and ad budget so the campaign has a clear direction.": "ہم آپ کا مقصد، آڈینس اور ایڈ بجٹ طے کرتے ہیں تاکہ مہم کی سمت واضح ہو۔",
   "Craft High-Impact Creatives": "اثر انگیز کریٹیوز تیار کریں",
   "Posters, posts and promo videos designed to stop the scroll and sell.": "پوسٹرز، پوسٹس اور پروموشنل ویڈیوز جو توجہ روکیں اور فروخت بڑھائیں۔",
   "Launch & Scale Paid Ads": "پیڈ ایڈز لانچ کریں اور بڑھائیں",
@@ -104,14 +120,14 @@ const UR = {
   "I take 50% advance payment to start the work, and the remaining 50% is paid on completion. This is agreed upfront so there are no disagreements later.":
     "کام شروع کرنے کے لیے 50% ایڈوانس ادائیگی لی جاتی ہے، اور باقی 50% کام مکمل ہونے پر ادا کی جاتی ہے۔ یہ پہلے ہی طے ہو جاتا ہے تاکہ بعد میں کوئی تنازع نہ ہو۔",
   "Is the ad budget included in your price?": "کیا اشتہارات کا بجٹ آپ کی قیمت میں شامل ہے؟",
-  "No. The ad budget is separate and decided by you. It is spent directly on Meta or Google, while my fee covers the planning, creatives, setup and management of the campaign.":
-    "نہیں۔ ایڈ بجٹ الگ ہوتا ہے اور اس کا فیصلہ آپ خود کرتے ہیں۔ یہ براہِ راست میٹا یا گوگل پر خرچ ہوتا ہے، جبکہ میری فیس مہم کی منصوبہ بندی، کریٹیوز، سیٹ اپ اور مینجمنٹ کی ہے۔",
+  "No. The ad budget is separate and decided by you. It is spent directly on Meta, Google or TikTok, while my fee covers the planning, creatives, setup and management of the campaign.":
+    "نہیں۔ ایڈ بجٹ الگ ہوتا ہے اور اس کا فیصلہ آپ خود کرتے ہیں۔ یہ براہِ راست میٹا، گوگل یا ٹک ٹاک پر خرچ ہوتا ہے، جبکہ میری فیس مہم کی منصوبہ بندی، کریٹیوز، سیٹ اپ اور مینجمنٹ کی ہے۔",
   "Can you guarantee sales or results?": "کیا آپ سیلز یا نتائج کی گارنٹی دیتے ہیں؟",
   "No honest marketer can guarantee exact sales. What I promise is a clear strategy, quality work and open reporting of the numbers, so you can see what is working.":
     "کوئی بھی ایماندار مارکیٹر ٹھیک ٹھیک سیلز کی گارنٹی نہیں دے سکتا۔ میں واضح حکمتِ عملی، معیاری کام اور اعداد و شمار کی کھلی رپورٹنگ کا وعدہ کرتا ہوں، تاکہ آپ دیکھ سکیں کہ کیا کام کر رہا ہے۔",
   "How long does a project take?": "پروجیکٹ میں کتنا وقت لگتا ہے؟",
-  "It depends on the scope. A set of social posts is faster than a full website. I confirm the delivery time with you before we start.":
-    "یہ کام کی نوعیت پر منحصر ہے۔ سوشل پوسٹس کا سیٹ مکمل ویب سائٹ سے جلدی بنتا ہے۔ شروع کرنے سے پہلے میں آپ کے ساتھ ڈیلیوری کا وقت طے کر لیتا ہوں۔",
+  "It depends on the scope. A set of social posts is faster than a full ad campaign with creatives and video. I confirm the delivery time with you before we start.":
+    "یہ کام کی نوعیت پر منحصر ہے۔ سوشل پوسٹس کا سیٹ کریٹیوز اور ویڈیو والی مکمل ایڈ مہم سے جلدی بنتا ہے۔ شروع کرنے سے پہلے میں آپ کے ساتھ ڈیلیوری کا وقت طے کر لیتا ہوں۔",
   "What do you need from me to get started?": "شروع کرنے کے لیے مجھے آپ کو کیا دینا ہوگا؟",
   "Your business name, logo, products or services, your goal and any brand colors you prefer. For ads, I will also need access to your Facebook page or ad account.":
     "آپ کے کاروبار کا نام، لوگو، پروڈکٹس یا سروسز، آپ کا مقصد اور آپ کے پسندیدہ برانڈ رنگ۔ اشتہارات کے لیے آپ کے فیس بک پیج یا ایڈ اکاؤنٹ تک رسائی بھی درکار ہوگی۔",
@@ -132,19 +148,17 @@ const UR = {
   "WhatsApp": "واٹس ایپ",
   "Email": "ای میل",
   "Location": "مقام",
-  "Sahiwal, Punjab, Pakistan": "ساہیوال، پنجاب، پاکستان",
   "Chat With Us on WhatsApp": "واٹس ایپ پر ہم سے بات کریں",
   "Full name": "پورا نام",
   "Email address": "ای میل ایڈریس",
   "Service": "خدمت",
-  "E-Commerce & Web Development": "ای کامرس اور ویب ڈویلپمنٹ",
   "Free 3-Point Audit": "مفت 3 نکاتی آڈٹ",
   "Project details": "پروجیکٹ کی تفصیل",
   "Send Inquiry": "انکوائری بھیجیں",
   "Please enter your name, a valid email address and your project details.": "براہِ کرم اپنا نام، درست ای میل ایڈریس اور پروجیکٹ کی تفصیل لکھیں۔",
   "Opening your email app with the message ready to send.": "آپ کی ای میل ایپ کھل رہی ہے، پیغام بھیجنے کے لیے تیار ہے۔",
 
-  "Vynoraq is an innovation and technology studio helping brands grow with websites, ads and creative content.": "Vynoraq ایک انوویشن اور ٹیکنالوجی اسٹوڈیو ہے جو ویب سائٹس، اشتہارات اور تخلیقی مواد سے برانڈز کو بڑھنے میں مدد دیتا ہے۔",
+  "Vynoraq is an innovation and technology studio helping brands grow with paid ads, AI videos and creative design.": "Vynoraq ایک انوویشن اور ٹیکنالوجی اسٹوڈیو ہے جو پیڈ ایڈز، اے آئی ویڈیوز اور تخلیقی ڈیزائن سے برانڈز کو بڑھنے میں مدد دیتا ہے۔",
   "Quick Links": "فوری لنکس",
   "Direct Contact": "براہِ راست رابطہ",
   "© 2026 Vynoraq — Innovation & Technology": "© 2026 Vynoraq — انوویشن اور ٹیکنالوجی",
@@ -159,11 +173,7 @@ const tr = s => (lang === "ur" && UR[norm(s)]) || s;
 /* Language button label */
 $('.lang [data-l="ur"]').textContent = "اردو";
 
-/* ---------- Portfolio data ---------- */
-const WEB = [
-  ["FoodCafe", "Restaurant website with menu highlights and easy ordering.", "https://github.io"],
-  ["NexaFind", "Responsive website built with HTML, CSS and JavaScript.", "https://github.io"]
-];
+/* ---------- Creative work data ---------- */
 const VIDEOS = [
   ["UrbanWear Men's Collection Promo", "clothpromo"],
   ["FoodCafe Wood-Fired Pizza Commercial", "restaurantpromo"],
@@ -174,24 +184,15 @@ const DESIGNS = [
   ["img2.jpg", "UrbanWear Casual T-Shirt Promo"],
   ["img3.jpg", "UrbanWear Flat 55% Off Sale"],
   ["img4.webp", "FoodCafe Gourmet Burger Poster"],
-  ["img5.jpg", "FoodCafe Hot Pizza Deal Creative"],
+  ["simosa.JPG", "Samosa Promo Creative"],
   ["img6.jpg", "FoodCafe Crispy Snacks & Combo Ad"],
   ["img7.jpg", "TechZone Wireless Headphones Ad"],
-  ["img8.jpg", "TechZone Smart Watch Feature Banner"],
+  ["watch.jpg", "Smart Watch Feature Banner"],
   ["img9.jpg", "TechZone Smart Temperature Bottle Ad"]
 ];
 
 /* ---------- Build portfolio cards ---------- */
 $("#pgrid").insertAdjacentHTML("beforeend",
-  WEB.map(([t, d, url]) => `
-  <article class="pcard" data-cat="web">
-    <div class="mock"><div class="mbar"><i></i><i></i><i></i><span>${url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span></div><div class="mname">${t}</div></div>
-    <div class="pbody">
-      <span class="tag">E-Commerce &amp; Web</span>
-      <h3>${t}</h3><p>${d}</p>
-      <div class="acts"><a class="btn btn-p btn-sm" href="${url}" target="_blank" rel="noopener">View Live Website</a></div>
-    </div>
-  </article>`).join("") +
   VIDEOS.map(([t, f]) => `
   <article class="pcard" data-cat="video">
     <video controls preload="metadata" playsinline><source src="${f}.mp4" type="video/mp4"></video>
@@ -207,8 +208,12 @@ $("#pgrid").insertAdjacentHTML("beforeend",
 $$(".tab").forEach(tab => tab.addEventListener("click", () => {
   $$(".tab").forEach(t => t.classList.toggle("on", t === tab));
   const f = tab.dataset.f;
-  $$(".pcard").forEach(c => { c.hidden = !(f === "all" || c.dataset.cat === f); });
+  $$("#pgrid .pcard").forEach(c => { c.hidden = !(f === "all" || c.dataset.cat === f); });
 }));
+
+/* ---------- Campaign demo video: hide card if file is missing ---------- */
+const demoSrc = $("#demoVideo source");
+if (demoSrc) demoSrc.addEventListener("error", () => { $("#democard").hidden = true; });
 
 /* ---------- Lightbox ---------- */
 const lb = $("#lb"), lbImg = $("img", lb);
@@ -230,7 +235,7 @@ burger.addEventListener("click", () => setMenu(!menu.classList.contains("open"))
 menu.addEventListener("click", e => { if (e.target.tagName === "A") setMenu(false); });
 
 /* ---------- Typing headline ---------- */
-const words = ["Profitable Paid Ads", "E-Commerce Websites", "AI Promo Videos", "Canva Brand Designs"];
+const words = ["Targeted Paid Ads", "Lead Generation Campaigns", "AI Promo Videos", "Canva Ad Designs"];
 const typed = $("#typed");
 let wi = 0, ci = 0, del = false;
 (function tick() {
@@ -277,13 +282,42 @@ form.addEventListener("submit", e => {
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project enquiry: " + s)}&body=${encodeURIComponent(body)}`;
 });
 
+
+/* ---------- Social links (add your profile links between the quotes) ---------- */
+const SOCIAL = {
+  facebook: "",
+  instagram: "",
+  tiktok: ""
+};
+const ICONS = {
+  whatsapp: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.500 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24"><path d="M16.500 2c.3 2.600 1.800 4.200 4.500 4.400v3.200c-1.600.1-3-.4-4.500-1.300v6.200a6.200 6.200 0 1 1-6.200-6.200c.4 0 .7 0 1 .1v3.300a3 3 0 1 0 2 2.800V2h3.200z"/></svg>'
+};
+(function () {
+  const box = $("#social");
+  if (!box) return;
+  const links = { whatsapp: "https://wa.me/923247720624", ...SOCIAL };
+  box.innerHTML = Object.keys(links).filter(k => links[k]).map(k =>
+    `<a href="${links[k]}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join("");
+})();
+
+/* ---------- Scroll reveal ---------- */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const rio = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); }
+  }), { threshold: .12 });
+  $$(".scard,.pf,.xcard,.pcard,.step,.stat,.acard,.atext,.faq details").forEach(el => { el.classList.add("rv"); rio.observe(el); });
+}
+
 /* ---------- Apply language (keep this block last) ---------- */
 function loadUrduFont() {
   if ($("#urfont")) return;
   const l = document.createElement("link");
   l.id = "urfont";
   l.rel = "stylesheet";
-  l.href = "https://googleapis.com";
+  l.href = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap";
   document.head.appendChild(l);
 }
 function applyLang() {
